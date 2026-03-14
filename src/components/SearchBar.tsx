@@ -23,14 +23,15 @@ export default function SearchBar({
 
   return (
     <form onSubmit={handleSubmit} className={className}>
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 sm:w-5 sm:h-5" />
+      <div className="relative group">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-amber-400 w-4 h-4 sm:w-5 sm:h-5 transition-colors" />
         <input
           type="text"
           placeholder={placeholder}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-2 sm:py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm sm:text-base"
+          className="w-full pl-11 pr-5 py-2.5 sm:py-3 bg-zinc-800/80 border border-zinc-600/50 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50 text-sm sm:text-base transition-shadow"
+          suppressHydrationWarning
         />
       </div>
     </form>

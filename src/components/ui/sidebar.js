@@ -60,27 +60,27 @@ export default function Sidebar({ selectedCategory, selectedGenre, onCategorySel
   };
 
   return (
-    <div className="h-full flex flex-col bg-black/90 backdrop-blur-sm text-white">
+    <div className="h-full flex flex-col bg-zinc-950/95 backdrop-blur-md text-white border-r border-white/5">
       {/* Header - Fixed */}
-      <div className="flex-shrink-0 p-4 sm:p-6 border-b border-white/10">
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-lg sm:text-xl">M</span>
+      <div className="flex-shrink-0 p-4 sm:p-5 border-b border-white/5">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 ring-1 ring-amber-400/20">
+            <span className="text-white font-bold text-xl">M</span>
           </div>
           <div>
-            <h2 className="text-lg sm:text-xl font-bold">MovieHub</h2>
-            <p className="text-xs sm:text-sm text-gray-400">Discover Movies</p>
+            <h2 className="text-base sm:text-lg font-bold tracking-tight">Movie Vault</h2>
+            <p className="text-[11px] sm:text-xs text-zinc-500 uppercase tracking-wider mt-0.5">Discover</p>
           </div>
         </div>
       </div>
 
       {/* Navigation - Scrollable */}
       <div className="flex-1 overflow-y-auto">
-        <nav className="p-4 sm:p-6 space-y-6 sm:space-y-8">
+        <nav className="p-3 sm:p-4 space-y-6">
           {/* Categories */}
           <div>
-            <h3 className="text-sm sm:text-base font-semibold text-gray-300 mb-3 sm:mb-4 uppercase tracking-wider">Categories</h3>
-            <ul className="space-y-1 sm:space-y-2">
+            <h3 className="text-[11px] font-semibold text-zinc-500 uppercase tracking-widest mb-2 px-3">Categories</h3>
+            <ul className="space-y-0.5">
               {categories.map((category) => {
                 const Icon = category.icon;
                 const isActive = selectedCategory === category.id;
@@ -88,15 +88,16 @@ export default function Sidebar({ selectedCategory, selectedGenre, onCategorySel
                 return (
                   <li key={category.id || "home"}>
                     <button
+                      suppressHydrationWarning
                       onClick={() => handleCategoryClick(category.id)}
-                      className={`w-full flex items-center gap-3 px-3 py-2.5 sm:py-3 rounded-lg text-left transition-all duration-200 ${
+                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 ${
                         isActive
-                          ? "bg-purple-600 text-white shadow-lg shadow-purple-500/25"
-                          : "text-gray-300 hover:bg-white/10 hover:text-white"
+                          ? "bg-amber-500/20 text-amber-400 font-medium border border-amber-500/30"
+                          : "text-zinc-400 hover:bg-white/5 hover:text-white border border-transparent"
                       }`}
                     >
-                      <Icon className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-                      <span className="text-sm sm:text-base font-medium truncate">{category.label}</span>
+                      <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? "text-amber-400" : ""}`} />
+                      <span className="text-sm truncate">{category.label}</span>
                     </button>
                   </li>
                 );
@@ -107,29 +108,31 @@ export default function Sidebar({ selectedCategory, selectedGenre, onCategorySel
           {/* Genres */}
           <div>
             <button
+              suppressHydrationWarning
               onClick={toggleGenres}
-              className="w-full flex items-center justify-between text-sm sm:text-base font-semibold text-gray-300 mb-3 sm:mb-4 uppercase tracking-wider hover:text-white transition-colors"
+              className="w-full flex items-center justify-between text-[11px] font-semibold text-zinc-500 uppercase tracking-widest mb-2 px-3 hover:text-zinc-400 transition-colors"
             >
               <span>Genres</span>
-              {isGenresExpanded ? <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5" /> : <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />}
+              {isGenresExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
             </button>
 
             {isGenresExpanded && (
-              <ul className="space-y-1">
+              <ul className="space-y-0.5">
                 {genres.map((genre) => {
                   const isActive = selectedGenre === genre.id;
 
                   return (
                     <li key={genre.id}>
                       <button
+                        suppressHydrationWarning
                         onClick={() => handleGenreClick(genre.id)}
-                        className={`w-full text-left px-3 py-2 sm:py-2.5 rounded-lg transition-all duration-200 ${
+                        className={`w-full text-left px-3 py-2 rounded-xl text-sm transition-all duration-200 ${
                           isActive
-                            ? "bg-pink-600 text-white shadow-lg shadow-pink-500/25"
-                            : "text-gray-300 hover:bg-white/10 hover:text-white"
+                            ? "bg-amber-500/15 text-amber-400 font-medium border border-amber-500/25"
+                            : "text-zinc-400 hover:bg-white/5 hover:text-white border border-transparent"
                         }`}
                       >
-                        <span className="text-sm sm:text-base truncate">{genre.name}</span>
+                        <span className="truncate">{genre.name}</span>
                       </button>
                     </li>
                   );
@@ -141,11 +144,9 @@ export default function Sidebar({ selectedCategory, selectedGenre, onCategorySel
       </div>
 
       {/* Footer - Fixed */}
-      <div className="flex-shrink-0 p-4 sm:p-6 border-t border-white/10">
-        <div className="text-center">
-          <p className="text-xs sm:text-sm text-gray-400">Powered by TMDB</p>
-          <p className="text-xs text-gray-500 mt-1">© 2024 MovieHub</p>
-        </div>
+      <div className="flex-shrink-0 p-4 border-t border-white/5">
+        <p className="text-[10px] text-zinc-600 text-center uppercase tracking-wider">Powered by TMDB</p>
+        <p className="text-[10px] text-zinc-700 text-center mt-0.5">© 2024 Movie Vault</p>
       </div>
     </div>
   );

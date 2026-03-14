@@ -37,7 +37,7 @@ function MovieDetailsContent({ movieId }: { movieId: string }) {
 
   if (error || !movie) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+      <div className="flex-1 flex items-center justify-center bg-gradient-to-br from-slate-900 via-zinc-900 to-stone-900">
         <div className="text-center text-white">
           <h1 className="text-2xl font-bold mb-4">Movie not found</h1>
           <Button onClick={goBack} variant="outline">

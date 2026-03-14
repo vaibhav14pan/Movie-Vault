@@ -27,7 +27,7 @@ export default function VideoCard({ video, onClick }: VideoCardProps) {
       </div>
 
       <div className="mt-3 space-y-1">
-        <h3 className="font-semibold text-white truncate group-hover:text-purple-400 transition-colors">{video.name}</h3>
+        <h3 className="font-semibold text-white truncate group-hover:text-amber-400 transition-colors">{video.name}</h3>
         <p className="text-gray-400 text-sm">{video.type}</p>
       </div>
     </div>

@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Search, Menu, X, Heart, Film } from "lucide-react";
+import { Search, Menu, X, Heart } from "lucide-react";
+import { safeLocalStorage } from "../../utils/storage";
 
 interface HeaderProps {
   onSidebarToggle: () => void;
@@ -17,10 +18,16 @@ export default function Header({ onSidebarToggle, isSidebarOpen, onSearch, searc
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const updateWatchlistCount = () => {
-      if (typeof window !== "undefined") {
-        const watchlist = JSON.parse(localStorage.getItem("movieWatchlist") || "[]");
-        setWatchlistCount(watchlist.length);
+      try {
+        const raw = safeLocalStorage.getItem("movieWatchlist");
+        const watchlist = JSON.parse(raw || "[]");
+        setWatchlistCount(Array.isArray(watchlist) ? watchlist.length : 0);
+      } catch (error) {
+        console.error("Error reading watchlist count:", error);
+        setWatchlistCount(0);
       }
     };
 
@@ -57,7 +64,7 @@ export default function Header({ onSidebarToggle, isSidebarOpen, onSearch, searc
             {/* Mobile Menu Button */}
             <button
               onClick={onSidebarToggle}
-              className="lg:hidden p-2 text-white hover:text-purple-300 transition-colors rounded-lg hover:bg-white/10"
+              className="lg:hidden p-2 text-white hover:text-amber-300 transition-colors rounded-lg hover:bg-white/10"
               aria-label="Toggle menu"
             >
               {isSidebarOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
@@ -66,14 +73,14 @@ export default function Header({ onSidebarToggle, isSidebarOpen, onSearch, searc
             {/* Logo */}
             <button
               onClick={handleLogoClick}
-              className="flex items-center gap-2 sm:gap-3 text-white hover:text-purple-300 transition-colors group"
+              className="flex items-center gap-2 sm:gap-3 text-white hover:text-amber-300 transition-colors group"
             >
-              <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-2 sm:p-2.5 rounded-lg group-hover:scale-105 transition-transform">
-                <Film className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+              <div className="bg-gradient-to-r from-amber-500 to-amber-600 p-2 sm:p-2.5 rounded-lg group-hover:scale-105 transition-transform flex items-center justify-center min-w-[2.5rem] min-h-[2.5rem] sm:min-w-[2.75rem] sm:min-h-[2.75rem]">
+                <span className="text-white font-bold text-lg sm:text-xl">M</span>
               </div>
               <div className="hidden sm:block">
-                <h1 className="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                  MovieHub
+                <h1 className="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-amber-400 to-amber-500 bg-clip-text text-transparent">
+                  Movie Vault
                 </h1>
                 {/* <p className="text-xs text-gray-400 -mt-1">2.0</p> */}
               </div>
@@ -92,7 +99,7 @@ export default function Header({ onSidebarToggle, isSidebarOpen, onSearch, searc
                   onChange={handleSearchChange}
                   onFocus={() => setIsSearchFocused(true)}
                   onBlur={() => setIsSearchFocused(false)}
-                  className="w-full bg-white/10 border border-white/20 rounded-lg pl-10 sm:pl-12 pr-4 py-2 sm:py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-sm sm:text-base"
+                  className="w-full bg-white/10 border border-white/20 rounded-lg pl-10 sm:pl-12 pr-4 py-2 sm:py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all text-sm sm:text-base"
                 />
               </div>
             </form>
@@ -102,7 +109,7 @@ export default function Header({ onSidebarToggle, isSidebarOpen, onSearch, searc
           <div className="flex items-center">
             <button
               onClick={handleWatchlistClick}
-              className="relative p-2 sm:p-3 text-white hover:text-purple-300 transition-colors rounded-lg hover:bg-white/10 group"
+              className="relative p-2 sm:p-3 text-white hover:text-amber-300 transition-colors rounded-lg hover:bg-white/10 group"
               aria-label="View watchlist"
             >
               <Heart className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform" />

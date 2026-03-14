@@ -49,41 +49,39 @@ export default function Pagination({ currentPage, totalPages, totalResults, maxP
   if (limitedTotalPages <= 1) return null;
 
   return (
-    <div className="flex flex-col items-center space-y-4 py-8">
+    <div className="flex flex-col items-center gap-5 py-8">
       {/* Page info */}
-      <div className="text-sm text-gray-400 text-center">
+      <div className="text-sm text-zinc-500 text-center">
         <div>
-          Page {currentPage} of {limitedTotalPages.toLocaleString()}
-          {totalResults && ` • ${totalResults.toLocaleString()} total results`}
+          Page <span className="font-medium text-zinc-300">{currentPage}</span> of {limitedTotalPages.toLocaleString()}
+          {totalResults && <span className="text-zinc-600"> · {totalResults.toLocaleString()} results</span>}
         </div>
-        {totalPages > maxPages && <div className="text-xs text-gray-500 mt-1">Showing first {maxPages} pages only</div>}
+        {totalPages > maxPages && <div className="text-xs text-zinc-600 mt-1">First {maxPages} pages only</div>}
       </div>
 
       {/* Pagination controls */}
-      <div className="flex items-center space-x-1">
-        {/* Previous button */}
+      <div className="flex items-center gap-1.5 flex-wrap justify-center">
         <button
           onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          className="flex items-center px-3 py-2 text-sm font-medium text-gray-300 bg-gray-800 border border-gray-700 rounded-l-lg hover:bg-gray-700 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-800 disabled:hover:text-gray-300 transition-colors"
+          className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-zinc-400 bg-zinc-800/80 border border-zinc-700 rounded-xl hover:bg-zinc-700 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
-          <ChevronLeft className="w-4 h-4 mr-1" />
-          Previous
+          <ChevronLeft className="w-4 h-4" />
+          Prev
         </button>
 
-        {/* Page numbers */}
-        <div className="flex">
+        <div className="flex items-center gap-1">
           {pageRange.map((pageNum, index) => (
             <button
               key={index}
               onClick={() => (typeof pageNum === "number" ? handlePageChange(pageNum) : null)}
               disabled={typeof pageNum !== "number"}
-              className={`px-3 py-2 text-sm font-medium border-t border-b border-gray-700 transition-colors ${
+              className={`min-w-[2.25rem] h-9 px-2 text-sm font-medium rounded-xl transition-colors ${
                 pageNum === currentPage
-                  ? "text-white bg-purple-600 border-purple-600"
+                  ? "text-white bg-amber-500 border border-amber-500 shadow-lg shadow-amber-500/25"
                   : typeof pageNum === "number"
-                  ? "text-gray-300 bg-gray-800 hover:bg-gray-700 hover:text-white"
-                  : "text-gray-500 bg-gray-800 cursor-default"
+                  ? "text-zinc-300 bg-zinc-800/80 border border-zinc-700 hover:bg-zinc-700 hover:text-white"
+                  : "text-zinc-600 bg-transparent border border-transparent cursor-default"
               }`}
             >
               {pageNum}
@@ -91,34 +89,32 @@ export default function Pagination({ currentPage, totalPages, totalResults, maxP
           ))}
         </div>
 
-        {/* Next button */}
         <button
           onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage >= limitedTotalPages}
-          className="flex items-center px-3 py-2 text-sm font-medium text-gray-300 bg-gray-800 border border-gray-700 rounded-r-lg hover:bg-gray-700 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-800 disabled:hover:text-gray-300 transition-colors"
+          className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-zinc-400 bg-zinc-800/80 border border-zinc-700 rounded-xl hover:bg-zinc-700 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           Next
-          <ChevronRight className="w-4 h-4 ml-1" />
+          <ChevronRight className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Quick jump to page */}
-      <div className="flex items-center space-x-2 text-sm">
-        <span className="text-gray-400">Go to page:</span>
+      {/* Quick jump */}
+      <div className="flex items-center gap-2 text-sm">
+        <span className="text-zinc-500">Go to</span>
         <input
           type="number"
-          min="1"
+          min={1}
           max={limitedTotalPages}
           value={currentPage}
           onChange={(e) => {
-            const newPage = parseInt(e.target.value);
-            if (newPage >= 1 && newPage <= limitedTotalPages) {
-              handlePageChange(newPage);
-            }
+            const v = e.target.value;
+            const newPage = parseInt(v, 10);
+            if (!isNaN(newPage) && newPage >= 1 && newPage <= limitedTotalPages) handlePageChange(newPage);
           }}
-          className="w-16 px-2 py-1 text-center text-white bg-gray-800 border border-gray-700 rounded focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors"
+          className="w-14 px-2 py-1.5 text-center text-white bg-zinc-800 border border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50 text-sm"
         />
-        <span className="text-gray-400">of {limitedTotalPages}</span>
+        <span className="text-zinc-500">/ {limitedTotalPages}</span>
       </div>
     </div>
   );

@@ -95,7 +95,7 @@ export default function MovieHero({
                 className={`border-2 transition-all duration-200 ${
                   isInWatchlist
                     ? "bg-green-600/90 border-green-500 text-white hover:bg-green-700/90 hover:border-green-400"
-                    : "bg-purple-600/90 border-purple-500 text-white hover:bg-purple-700/90 hover:border-purple-400"
+                    : "bg-amber-600/90 border-amber-500 text-white hover:bg-amber-700/90 hover:border-amber-400"
                 } backdrop-blur-sm`}
               >
                 {isInWatchlist ? (

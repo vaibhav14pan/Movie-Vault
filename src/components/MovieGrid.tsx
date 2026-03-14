@@ -63,12 +63,14 @@ interface MovieGridHeaderProps {
 
 function MovieGridHeader({ title, totalResults, currentCount }: MovieGridHeaderProps) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-1">
       <div>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">{title}</h2>
-        <p className="text-gray-400 text-sm sm:text-base mt-1">
-          {currentCount || 0} movies on this page
-          {totalResults && ` of ${totalResults.toLocaleString()} total`}
+        <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight">{title}</h2>
+        <p className="text-zinc-500 text-sm mt-1">
+          {currentCount ?? 0} on this page
+          {totalResults != null && totalResults > 0 && (
+            <span className="text-zinc-600"> · {totalResults.toLocaleString()} total</span>
+          )}
         </p>
       </div>
     </div>

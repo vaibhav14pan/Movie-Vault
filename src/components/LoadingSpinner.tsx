@@ -27,7 +27,7 @@ export default function LoadingSpinner({ size = "md", text = "Loading...", varia
   if (variant === "minimal") {
     return (
       <div className={`flex items-center justify-center ${className}`}>
-        <Loader2 className={`${sizeClasses[size]} animate-spin text-purple-500`} />
+        <Loader2 className={`${sizeClasses[size]} animate-spin text-amber-500`} />
       </div>
     );
   }
@@ -36,13 +36,13 @@ export default function LoadingSpinner({ size = "md", text = "Loading...", varia
     return (
       <div className={`flex flex-col items-center justify-center space-y-4 ${className}`}>
         <div className="relative">
-          <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center animate-pulse">
+          <div className="w-16 h-16 bg-gradient-to-r from-amber-500 to-amber-600 rounded-lg flex items-center justify-center animate-pulse">
             <Film className="w-8 h-8 text-white" />
           </div>
-          <Loader2 className="absolute -top-2 -right-2 w-6 h-6 animate-spin text-purple-400" />
+          <Loader2 className="absolute -top-2 -right-2 w-6 h-6 animate-spin text-amber-400" />
         </div>
         <div className="text-center">
-          <h3 className="text-white font-semibold mb-1">MovieHub</h3>
+          <h3 className="text-white font-semibold mb-1">Movie Vault</h3>
           <p className="text-gray-400 text-sm">{text}</p>
         </div>
       </div>
@@ -51,7 +51,7 @@ export default function LoadingSpinner({ size = "md", text = "Loading...", varia
 
   return (
     <div className={`flex flex-col items-center justify-center space-y-4 ${className}`}>
-      <Loader2 className={`${sizeClasses[size]} animate-spin text-purple-500`} />
+      <Loader2 className={`${sizeClasses[size]} animate-spin text-amber-500`} />
       {text && <p className={`text-gray-400 ${textSizeClasses[size]}`}>{text}</p>}
     </div>
   );
@@ -60,7 +60,7 @@ export default function LoadingSpinner({ size = "md", text = "Loading...", varia
 // Specialized loading components for common use cases
 export function PageLoadingSpinner({ text = "Loading page..." }: { text?: string }) {
   return (
-    <div className="flex-1 flex items-center justify-center min-h-[50vh] bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+    <div className="flex-1 flex items-center justify-center min-h-[50vh] bg-gradient-to-br from-slate-900 via-zinc-900 to-stone-900">
       <LoadingSpinner size="xl" text={text} variant="branded" />
     </div>
   );

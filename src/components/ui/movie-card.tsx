@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Star, Calendar, Heart, Play } from "lucide-react";
 import { Movie } from "@/types/movie";
+import { safeLocalStorage } from "../../utils/storage";
 
 interface MovieCardProps {
   movie: Movie;
@@ -32,10 +33,15 @@ export default function MovieCard({ movie }: MovieCardProps) {
   const [isInWatchlist, setIsInWatchlist] = useState(false);
 
   // Check if movie is in watchlist
-  useState(() => {
-    const watchlist = JSON.parse(localStorage.getItem("movieWatchlist") || "[]");
-    setIsInWatchlist(watchlist.some((item: Movie) => item.id === movie.id));
-  });
+  useEffect(() => {
+    try {
+      const raw = safeLocalStorage.getItem("movieWatchlist");
+      const watchlist = JSON.parse(raw || "[]");
+      setIsInWatchlist(watchlist.some((item: Movie) => item.id === movie.id));
+    } catch (error) {
+      console.error("Error reading watchlist:", error);
+    }
+  }, [movie.id]);
 
   const handleCardClick = () => {
     router.push(`/movie/${movie.id}`);
@@ -43,33 +49,38 @@ export default function MovieCard({ movie }: MovieCardProps) {
 
   const handleWatchlistClick = (e: React.MouseEvent) => {
     e.stopPropagation();
+    try {
+      const raw = safeLocalStorage.getItem("movieWatchlist");
+      const watchlist = JSON.parse(raw || "[]");
+      let updatedWatchlist;
 
-    const watchlist = JSON.parse(localStorage.getItem("movieWatchlist") || "[]");
-    let updatedWatchlist;
+      if (isInWatchlist) {
+        updatedWatchlist = watchlist.filter((item: Movie) => item.id !== movie.id);
+      } else {
+        updatedWatchlist = [...watchlist, movie];
+      }
 
-    if (isInWatchlist) {
-      updatedWatchlist = watchlist.filter((item: Movie) => item.id !== movie.id);
-    } else {
-      updatedWatchlist = [...watchlist, movie];
+      safeLocalStorage.setItem("movieWatchlist", JSON.stringify(updatedWatchlist));
+      setIsInWatchlist(!isInWatchlist);
+
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("watchlistUpdated"));
+      }
+    } catch (error) {
+      console.error("Error updating watchlist:", error);
     }
-
-    localStorage.setItem("movieWatchlist", JSON.stringify(updatedWatchlist));
-    setIsInWatchlist(!isInWatchlist);
-
-    // Dispatch custom event to update watchlist count
-    window.dispatchEvent(new CustomEvent("watchlistUpdated"));
   };
 
   return (
     <div
-      className="group relative bg-gray-900/50 rounded-xl overflow-hidden cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/20 border border-white/10"
+      className="group relative bg-zinc-900/60 rounded-2xl overflow-hidden cursor-pointer transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-amber-500/10 border border-white/5 hover:border-amber-500/20"
       onClick={handleCardClick}
     >
       {/* Movie Poster */}
-      <div className="relative aspect-[16/9] overflow-hidden">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-t-2xl">
         {!isImageLoaded && (
           <div className="absolute inset-0 bg-gray-800 animate-pulse flex items-center justify-center">
-            <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
           </div>
         )}
 
@@ -86,24 +97,24 @@ export default function MovieCard({ movie }: MovieCardProps) {
         />
 
         {/* Overlay on hover */}
-        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-          <div className="flex items-center space-x-2 text-white">
-            <Play className="w-8 h-8 fill-current" />
-            <span className="text-lg font-semibold">Watch Now</span>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+          <div className="flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-sm px-4 py-2.5 border border-white/20">
+            <Play className="w-5 h-5 fill-current text-amber-400" />
+            <span className="text-sm font-semibold text-white">Watch now</span>
           </div>
         </div>
 
         {/* Rating Badge */}
-        <div className="absolute top-3 right-3 bg-black/80 backdrop-blur-sm rounded-full px-3 py-1.5 flex items-center space-x-1">
-          <Star className="w-4 h-4 text-yellow-400 fill-current" />
-          <span className="text-white text-sm font-semibold">{movie.vote_average.toFixed(1)}</span>
+        <div className="absolute top-3 right-3 bg-zinc-900/95 backdrop-blur-sm rounded-md px-2.5 py-1 flex items-center gap-1.5 border border-amber-500/30">
+          <Star className="w-3.5 h-3.5 text-amber-400 fill-current" />
+          <span className="text-white text-xs font-bold tabular-nums">{movie.vote_average.toFixed(1)}</span>
         </div>
 
         {/* Watchlist Button */}
         <button
           onClick={handleWatchlistClick}
-          className={`absolute top-3 left-3 p-2 rounded-full backdrop-blur-sm transition-all duration-200 ${
-            isInWatchlist ? "bg-red-500/90 text-white" : "bg-black/60 text-white hover:bg-red-500/90"
+          className={`absolute top-3 left-3 p-2 rounded-lg backdrop-blur-sm transition-all duration-200 ${
+            isInWatchlist ? "bg-rose-500/95 text-white shadow-lg shadow-rose-500/30" : "bg-zinc-900/80 text-white border border-white/20 hover:bg-rose-500/90 hover:border-rose-400/50"
           }`}
         >
           <Heart className={`w-4 h-4 ${isInWatchlist ? "fill-current" : ""}`} />
@@ -111,39 +122,34 @@ export default function MovieCard({ movie }: MovieCardProps) {
       </div>
 
       {/* Movie Info */}
-      <div className="p-4 space-y-3">
-        <div className="space-y-2">
-          <h3 className="text-white font-bold text-lg leading-tight line-clamp-2 group-hover:text-purple-300 transition-colors min-h-[3.5rem]">
+      <div className="p-4 sm:p-5 space-y-3">
+        <div className="space-y-1.5">
+          <h3 className="text-white font-bold text-lg leading-snug line-clamp-2 group-hover:text-amber-300 transition-colors min-h-[2.75rem]">
             {movie.title}
           </h3>
 
-          <div className="flex items-center justify-between text-sm text-gray-400">
-            <div className="flex items-center space-x-1">
-              <Calendar className="w-4 h-4" />
+          <div className="flex items-center justify-between text-xs text-zinc-400">
+            <div className="flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5" />
               <span>{formatReleaseDate(movie.release_date)}</span>
             </div>
-            <div className="flex items-center space-x-1">
-              <span>{movie.vote_count.toLocaleString()} votes</span>
-            </div>
+            <span className="text-zinc-500">{movie.vote_count.toLocaleString()} votes</span>
           </div>
         </div>
 
         {/* Description */}
-        <p className="text-gray-300 text-sm leading-relaxed min-h-[4rem] group-hover:text-gray-200 transition-colors">
+        <p className="text-zinc-400 text-sm leading-relaxed line-clamp-2 group-hover:text-zinc-300 transition-colors">
           {trimDescription(movie.overview)}
         </p>
 
         {/* Action Button */}
-        <div className="pt-2">
-          <button className="w-full bg-purple-600/20 hover:bg-purple-600/40 text-purple-300 hover:text-white border border-purple-500/30 hover:border-purple-400 rounded-lg py-2.5 px-4 font-medium transition-all duration-200 flex items-center justify-center space-x-2">
+        <div className="pt-1">
+          <button className="w-full rounded-full bg-amber-500/15 hover:bg-amber-500/30 text-amber-400 hover:text-amber-300 border border-amber-500/40 hover:border-amber-400/60 py-2.5 px-4 text-sm font-medium transition-all duration-200 flex items-center justify-center gap-2">
             <Play className="w-4 h-4" />
-            <span>View Details</span>
+            <span>View details</span>
           </button>
         </div>
       </div>
-
-      {/* Gradient border effect on hover */}
-      <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300 -z-10 blur-sm"></div>
     </div>
   );
 }

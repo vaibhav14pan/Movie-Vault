@@ -12,12 +12,12 @@ export default function WatchlistButton() {
   return (
     <button
       onClick={navigateToWatchlist}
-      className="relative flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors text-sm sm:text-base"
+      className="relative flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-2.5 bg-amber-500/20 hover:bg-amber-500/35 text-amber-400 hover:text-amber-300 border border-amber-500/40 hover:border-amber-400/50 rounded-full transition-all text-sm font-medium"
     >
       <Heart className="w-4 h-4 sm:w-5 sm:h-5" />
       <span className="hidden sm:inline">Watchlist</span>
       {watchlistCount > 0 && (
-        <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center font-bold">
+        <span className="absolute -top-1 -right-1 min-w-[1.25rem] h-5 px-1.5 bg-rose-500 text-white text-xs rounded-full flex items-center justify-center font-bold">
           {watchlistCount > 99 ? "99+" : watchlistCount}
         </span>
       )}

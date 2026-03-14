@@ -56,13 +56,13 @@ export default function WatchlistPage() {
         <Navbar onSidebarToggle={toggleSidebar} isSidebarOpen={isSidebarOpen} onSearch={handleSearch} />
 
         {/* Watchlist Content - Scrollable */}
-        <div className="flex-1 overflow-y-auto bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+        <div className="flex-1 overflow-y-auto bg-gradient-to-br from-slate-900 via-zinc-900 to-stone-900">
           <main className="px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
             <div className="max-w-7xl mx-auto">
               {/* Page Header */}
               <div className="flex items-center justify-between mb-8 sm:mb-12">
                 <div className="flex items-center gap-3">
-                  <Heart className="w-8 h-8 sm:w-10 sm:h-10 text-pink-500 fill-current" />
+                  <Heart className="w-8 h-8 sm:w-10 sm:h-10 text-amber-500 fill-current" />
                   <div>
                     <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">My Watchlist</h1>
                     <p className="text-gray-300 text-sm sm:text-base lg:text-lg mt-2">
@@ -94,7 +94,7 @@ export default function WatchlistPage() {
                         Browse movies and click the heart icon to add them to your watchlist
                       </p>
                     </div>
-                    <Button onClick={navigateToHome} className="bg-purple-600 hover:bg-purple-700">
+                    <Button onClick={navigateToHome} className="bg-amber-600 hover:bg-amber-700">
                       Browse Movies
                     </Button>
                   </div>
@@ -149,7 +149,7 @@ export default function WatchlistPage() {
 
                         {/* Movie Info */}
                         <div className="space-y-1">
-                          <h3 className="text-white font-semibold text-sm sm:text-base line-clamp-2 group-hover:text-purple-300 transition-colors">
+                          <h3 className="text-white font-semibold text-sm sm:text-base line-clamp-2 group-hover:text-amber-300 transition-colors">
                             {movie.title}
                           </h3>
                           {movie.overview && <p className="text-gray-400 text-xs sm:text-sm line-clamp-2">{movie.overview}</p>}
@@ -164,7 +164,7 @@ export default function WatchlistPage() {
                       <h3 className="text-lg sm:text-xl font-semibold text-white mb-3">Watchlist Stats</h3>
                       <div className="grid grid-cols-2 gap-4 text-center">
                         <div>
-                          <p className="text-2xl sm:text-3xl font-bold text-purple-400">{watchlist.length}</p>
+                          <p className="text-2xl sm:text-3xl font-bold text-amber-400">{watchlist.length}</p>
                           <p className="text-gray-400 text-xs sm:text-sm">Total Movies</p>
                         </div>
                         <div>

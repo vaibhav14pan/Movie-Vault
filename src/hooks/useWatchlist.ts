@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { safeLocalStorage } from "../utils/storage";
 
 interface Movie {
   id: number;
@@ -20,37 +21,54 @@ interface Movie {
 
 export const useWatchlist = () => {
   const [watchlist, setWatchlist] = useState<Movie[]>([]);
+  const [isMounted, setIsMounted] = useState(false);
+
+  // Only run on client after mount
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
+    if (!isMounted || typeof window === "undefined") return;
+
     const loadWatchlist = () => {
-      if (typeof window !== "undefined") {
-        const stored = JSON.parse(localStorage.getItem("movieWatchlist") || "[]");
+      try {
+        const stored = JSON.parse(safeLocalStorage.getItem("movieWatchlist") || "[]");
         setWatchlist(stored);
+      } catch (error) {
+        console.error("Error loading watchlist:", error);
+        setWatchlist([]);
       }
     };
 
     loadWatchlist();
     window.addEventListener("watchlistUpdated", loadWatchlist);
     return () => window.removeEventListener("watchlistUpdated", loadWatchlist);
-  }, []);
+  }, [isMounted]);
 
   const addToWatchlist = (movie: Movie) => {
-    if (typeof window !== "undefined") {
-      const currentWatchlist = JSON.parse(localStorage.getItem("movieWatchlist") || "[]");
+    if (!isMounted || typeof window === "undefined") return;
+    try {
+      const currentWatchlist = JSON.parse(safeLocalStorage.getItem("movieWatchlist") || "[]");
       const updatedWatchlist = [...currentWatchlist, movie];
-      localStorage.setItem("movieWatchlist", JSON.stringify(updatedWatchlist));
+      safeLocalStorage.setItem("movieWatchlist", JSON.stringify(updatedWatchlist));
       setWatchlist(updatedWatchlist);
       window.dispatchEvent(new CustomEvent("watchlistUpdated"));
+    } catch (error) {
+      console.error("Error adding to watchlist:", error);
     }
   };
 
   const removeFromWatchlist = (movieId: number) => {
-    if (typeof window !== "undefined") {
-      const currentWatchlist = JSON.parse(localStorage.getItem("movieWatchlist") || "[]");
+    if (!isMounted || typeof window === "undefined") return;
+    try {
+      const currentWatchlist = JSON.parse(safeLocalStorage.getItem("movieWatchlist") || "[]");
       const updatedWatchlist = currentWatchlist.filter((item: Movie) => item.id !== movieId);
-      localStorage.setItem("movieWatchlist", JSON.stringify(updatedWatchlist));
+      safeLocalStorage.setItem("movieWatchlist", JSON.stringify(updatedWatchlist));
       setWatchlist(updatedWatchlist);
       window.dispatchEvent(new CustomEvent("watchlistUpdated"));
+    } catch (error) {
+      console.error("Error removing from watchlist:", error);
     }
   };
 
@@ -70,10 +88,13 @@ export const useWatchlist = () => {
   const getWatchlistCount = () => watchlist.length;
 
   const clearWatchlist = () => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("movieWatchlist", JSON.stringify([]));
+    if (!isMounted || typeof window === "undefined") return;
+    try {
+      safeLocalStorage.setItem("movieWatchlist", JSON.stringify([]));
       setWatchlist([]);
       window.dispatchEvent(new CustomEvent("watchlistUpdated"));
+    } catch (error) {
+      console.error("Error clearing watchlist:", error);
     }
   };
 

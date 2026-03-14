@@ -1,4 +1,4 @@
-# Movie Hub
+# Movie Vault
 
 A modern movie discovery application built with Next.js, React, and The Movie Database (TMDB) API. Browse, search, and discover movies with a beautiful and responsive interface.
 

@@ -63,7 +63,7 @@ function CastCard({ person }: CastCardProps) {
       </div>
 
       <div className="space-y-1">
-        <h3 className="font-semibold text-sm text-white truncate group-hover:text-purple-400 transition-colors">{person.name}</h3>
+        <h3 className="font-semibold text-sm text-white truncate group-hover:text-amber-400 transition-colors">{person.name}</h3>
         <p className="text-gray-400 text-xs truncate">{person.character}</p>
       </div>
     </div>

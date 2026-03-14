@@ -32,7 +32,7 @@ export default function MainLayout({ children, category, genre }: MainLayoutProp
   };
 
   return (
-    <div className="h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 flex overflow-hidden">
+    <div className="h-screen bg-gradient-to-br from-slate-900 via-zinc-900 to-stone-900 flex overflow-hidden">
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={() => setIsSidebarOpen(false)} />}
 
@@ -40,7 +40,7 @@ export default function MainLayout({ children, category, genre }: MainLayoutProp
       <div
         className={`
           fixed lg:static inset-y-0 left-0 z-50 w-64 xl:w-72 
-          bg-black/90 backdrop-blur-sm transform transition-transform duration-300 ease-in-out
+          transform transition-transform duration-300 ease-in-out
           ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
           lg:flex lg:flex-col
         `}
@@ -82,7 +82,7 @@ function MainHeader({ onSidebarToggle }: MainHeaderProps) {
   };
 
   return (
-    <header className="flex-shrink-0 bg-black/20 backdrop-blur-md border-b border-white/10">
+    <header className="flex-shrink-0 bg-zinc-900/80 backdrop-blur-md border-b border-white/10">
       <div className="px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex items-center gap-3 sm:gap-4">
           {/* Mobile Menu Button */}
@@ -109,11 +109,11 @@ function MainHeader({ onSidebarToggle }: MainHeaderProps) {
 function MobileLogo() {
   return (
     <div className="flex items-center gap-2 sm:gap-3 lg:hidden">
-      <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+      <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-amber-500 to-amber-600 rounded-lg flex items-center justify-center">
         <span className="text-white font-bold text-lg sm:text-xl">M</span>
       </div>
       <h1 className="text-xl sm:text-2xl font-bold text-white">
-        Movie<span className="text-purple-400">Hub</span>
+        Movie <span className="text-amber-400">Vault</span>
       </h1>
     </div>
   );

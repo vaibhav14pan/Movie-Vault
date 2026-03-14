@@ -15,7 +15,7 @@ export default function SimilarMoviesGrid({ movies, isLoading, error, title = "S
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[20vh] space-y-4">
-        <Loader2 className="w-8 h-8 sm:w-12 sm:h-12 animate-spin text-purple-500" />
+        <Loader2 className="w-8 h-8 sm:w-12 sm:h-12 animate-spin text-amber-500" />
         <p className="text-gray-400 text-sm sm:text-base">Loading similar movies...</p>
       </div>
     );
